@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research notes</title>
+<meta name="claude:search" content="A simple research notes site that posts results and methods from an independent, AI-assisted mathematics project on Erdős's sparse-half conjecture, plus notes on a self-steering research engine. Plain text posts with a list of entries and a reading view.">
+<style>
+/* VOICE: plain research notebook. IDEA: a list of dated notes, each with a status line.
+   PICTURE: none needed; the list is the page. COLOUR and TYPE: white, ink, one teal; system serif titles, system sans body.
+   LAYOUT: index of posts, then each post in full, linked by #anchors. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101416);--ink:light-dark(#16181b,#e5eaea);--mute:light-dark(#5e646a,#9aa5a7);--teal:light-dark(#0b5d63,#64c6cb);--rule:light-dark(#dde1e3,#263132);--soft:light-dark(#f3f6f6,#151d1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:0 0 .3em}h2{font-size:clamp(24px,3vw,32px);margin:0 0 .4em}h3{font-size:20px;margin:1.4em 0 .4em}
+a{color:var(--teal)}p,li{max-width:70ch}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:860px;margin:0 auto}
+.mute{color:var(--mute);font-size:14px}
+.status{display:inline-block;font-size:13px;padding:2px 9px;border-radius:3px;background:var(--soft);color:var(--teal);margin:0 6px 6px 0}
+.box{border-left:3px solid var(--teal);padding:4px 0 4px 16px;margin:14px 0;font-family:Georgia,serif;font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}th{color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}td.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.idx{list-style:none;padding:0;margin:20px 0 0;border-top:2px solid var(--ink)}
+.idx li{max-width:none;padding:14px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:baseline}
+.idx a{font-family:Georgia,serif;font-size:19px;text-decoration:none}.idx a:hover{text-decoration:underline}
+@media(max-width:560px){.idx li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band"><div class="wrap">
+  <h1>Research notes</h1>
+  <p>Results and methods from an independent project on extremal graph theory, done by an amateur working with AI models. Each note says exactly what is proved, how it was checked, and what is still open. Nothing here has been peer reviewed. Corrections are welcome.</p>
+  <ul class="idx">
+    <li><a href="#strict">Sparse halves above minimum degree n/3</a><span class="mute">Result · computer-assisted</span></li>
+    <li><a href="#petersen">An explicit Petersen-local version</a><span class="mute">Result · local</span></li>
+    <li><a href="#boundary">At exactly n/3: reductions and what is open</a><span class="mute">Status report</span></li>
+    <li><a href="#engine">A research engine that steers itself</a><span class="mute">Methods</span></li>
+    <li><a href="#methods">Methods worth reusing</a><span class="mute">Methods</span></li>
+  </ul>
+</div></header>
+
+<article id="strict" class="band" style="background:var(--soft)"><div class="wrap">
+  <span class="status">computer-assisted</span><span class="status">independently replayed</span><span class="status">not peer reviewed</span>
+  <h2>Sparse halves in triangle-free graphs with minimum degree above n/3</h2>
+  <p class="box">Every triangle-free graph on n vertices with minimum degree greater than n/3 has a set of ⌊n/2⌋ vertices spanning at most n²/50 edges.</p>
+  <p>This is the case δ &gt; n/3 of Erdős's sparse-half conjecture, which asks for the same bound for every triangle-free graph. The bound is sharp here: the balanced blow-up of the five-cycle on 10 vertices has minimum degree 4 &gt; 10/3 and its best 5-set spans exactly 2 = n²/50 edges, so "at most" cannot be strengthened to "fewer than".</p>
+  <h3>Proof outline</h3>
+  <ol>
+    <li>Adding edges only raises the cost of every half, so it suffices to treat maximal triangle-free graphs.</li>
+    <li>If δ &gt; n/3, then any sequence of 3m vertices has degree sum above mn, so some vertex is adjacent to at least m+1 of its entries. This is the hypothesis of the strong Brandt–Thomassé theorem of Łuczak, Polcyn and Reiher, so the graph is a blow-up of an Andrásfai graph or a Vega graph.</li>
+    <li>The Andrásfai case is the theorem of Bedenknecht, Mota, Reiher and Schacht.</li>
+    <li>The Vega case reduces to a weighted problem on four template variants, closed with exact rational certificates: 6,311 direct certificates, 55 scopes by reflection, 107 regions excluded exactly, no region open. The worst certified bound is about 0.0199999880, below 1/50.</li>
+    <li>A weighted half is spread uniformly over each class and rounded to exactly ⌊n/2⌋ vertices without increasing the cost, since moving mass between two classes changes the cost concavely.</li>
+  </ol>
+  <h3>How it was checked</h3>
+  <p>Every certificate was replayed by a second checker written independently from the specification. A separate statement audit compared each checked statement with the intended theorem and kept a distinguishing example for each sensitive word. Not yet done: review by mathematicians in the area, and a formal proof in a proof assistant. Earlier published minimum-degree thresholds include 2n/5 (Krivelevich), 5n/14 (Norin and Yepremyan) and 10n/29 via the Andrásfai case.</p>
+</div></article>
+
+<article id="petersen" class="band"><div class="wrap">
+  <span class="status">exact replay</span><span class="status">local result</span>
+  <h2>An explicit Petersen-local version</h2>
+  <p>The blow-up of the Petersen graph is the other known graph that attains 1/50, and its minimum degree is 3n/10, below n/3. Near it:</p>
+  <p class="box">If a triangle-free graph has minimum degree at least 0.29n, its ten marked class sizes are within 0.0001n of balance, and it differs from a Petersen blow-up by at most 0.0001n² edge edits, then some ⌊n/2⌋-set spans at most n²/50 edges. Equality holds only for the balanced complete Petersen blow-up.</p>
+  <p>Norin and Yepremyan (Theorem 6.3) already prove qualitative local existence near the Petersen blow-up without a degree floor, and their proof implies rigidity of the equality case at a smaller radius. What this adds is an explicit radius of 10⁻⁴ and uniqueness of equality throughout that box, under the extra 0.29n degree assumption. The key step charged the edit budget only to vertices that actually changed type.</p>
+</div></article>
+
+<article id="boundary" class="band" style="background:var(--soft)"><div class="wrap">
+  <span class="status">status report</span>
+  <h2>At exactly n/3: reductions and what is open</h2>
+  <p>The case δ = n/3 is not proved. These reductions are:</p>
+  <ul>
+    <li><b>Unique saturation.</b> At δ ≥ n/3, adding every nonedge with no common neighbour never creates a triangle, so the maximal extension is unique. If it raises the minimum degree above n/3, the strict result applies.</li>
+    <li><b>Tilting.</b> A small linear program on the vertices of degree exactly n/3 decides whether the graph can be reweighted strictly above n/3, in which case the strict result plus continuity gives the bound. When it fails, its dual is exactly a sequence of 3m vertices with every vertex adjacent to exactly m of them, the failure of the Łuczak–Polcyn–Reiher condition.</li>
+    <li><b>What remains</b> are graphs failing that condition for m = 2 or 4, organised into frame families: a hexagon frame, the H2 and H4 frames, and stacked hexagon layers. Many sub-cases are closed, including one full shape of the 16-mask H4 frame and the reduction of disconnected non-antipodal stacks to the matched case. The rest are recorded as explicit inequalities.</li>
+  </ul>
+</div></article>
+
+<article id="engine" class="band"><div class="wrap">
+  <span class="status">methods</span><span class="status">small samples</span>
+  <h2>A research engine that steers itself</h2>
+  <p>Most of the progress above came from changes of approach suggested by someone reading a checkpoint from outside the working session. We tried to automate that.</p>
+  <h3>Blind replay</h3>
+  <p>From 123 checkpoints we extracted 191 proposed moves with their outcomes, then held out the last 41. A proposer that saw only a checkpoint, with all forward-looking text removed, was scored blind against the move that actually worked.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Proposer</th><th>Matched the move that worked</th></tr></thead>
+    <tbody>
+      <tr><td>Fresh reader, checkpoint only</td><td class="n">21 of 27</td></tr>
+      <tr><td>Fresh reader plus method notes and retrieval</td><td class="n">18 of 27</td></tr>
+      <tr><td>Follow the checkpoint's own first suggestion</td><td class="n">6 of 27</td></tr>
+    </tbody></table></div>
+  <p>Case by case, the fresh reader beat the checkpoint's own suggestion 17 times and lost 2 times (two-sided sign test p ≈ 0.0007). Retrieval did not help, even on moves borrowed from other problems. In a later small comparison, the working session reconsidering its own next move won 6–3 against a fresh reader, so the current loop uses one worker proposal plus one fresh challenger, adding readers when they disagree or progress stalls.</p>
+  <h3>Live runs</h3>
+  <p>Over more than twenty live passes on the Petersen frontier and on cold test problems, the engine needed no outside interventions and produced the Petersen-local result above. On a hard planted problem it failed within its three-pass limit after rejecting five routes, then found the right representation on a fourth pass. The lesson it learned: gate a method on the quantity that actually controls its cost (here the live set of a sweep, 2 vertices) rather than a proxy (the component size, 92 to 108 vertices).</p>
+</div></article>
+
+<article id="methods" class="band" style="background:var(--soft)"><div class="wrap">
+  <span class="status">methods</span>
+  <h2>Methods worth reusing</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Method</th><th>When to try it</th></tr></thead>
+    <tbody id="mt"></tbody></table></div>
+</div></article>
+
+<footer class="band"><div class="wrap">
+  <h3>References</h3>
+  <ul id="refs"></ul>
+  <p class="mute">Disclosure: the computation and much of the reasoning were done with AI models (ChatGPT for most computation and proof search, Claude for review and direction). The structural theorems cited are published; the computational parts and the arguments joining them are not yet reviewed outside the project.</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const M=[
+["Saturate, then recheck the hypotheses","Before attacking a hard case, add every edge the class allows; the case may disappear."],
+["Read structure from a dual","When a linear program fails, its dual certificate is often a named combinatorial object."],
+["Replace a relaxation with the exact region","If the worst point sits at a corner of a convex relaxation, test that corner against the true constraints."],
+["Two selectors and a crossing","When two constructions fail in complementary places, split on a parameter and prove the crossing."],
+["Rank instead of uniform selection","If a uniform share of each class costs far more than real examples, select by degree rank."],
+["Take the full forced face","A dual of maximal support finds every constraint forced to equality, and shrinks the problem."],
+["Put the cut definition into the model","When a model is cut at a rank or median, the cut's definition fixes edge masses."],
+["Grow the menu before tightening","At a failing cell's worst point, compute the exact best half and add it."],
+["Gate on the true cost parameter","Estimate the quantity that controls a method's cost, not a proxy for it."],
+["Fresh reader for the next move","Have a new context read the latest checkpoint and propose the next step."],
+["Check the statement, not just the certificates","Keep a small example for every word that changes a claim's meaning."],
+["Stop on falling returns","Two passes of the same move with falling yield means change the representation."]];
+document.getElementById('mt').innerHTML=M.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
+const R=[
+["Łuczak, Polcyn, Reiher, Strong Brandt–Thomassé theorems, J. Graph Theory","https://doi.org/10.1002/jgt.70117"],
+["Bedenknecht, Mota, Reiher, Schacht, On the local density problem for graphs of given odd-girth","https://arxiv.org/abs/1609.05712"],
+["Norin, Yepremyan, Sparse halves in dense triangle-free graphs","https://arxiv.org/abs/1311.5818"],
+["Razborov, More about sparse halves in triangle-free graphs","https://arxiv.org/abs/2104.09406"]];
+document.getElementById('refs').innerHTML=R.map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
