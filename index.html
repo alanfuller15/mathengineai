@@ -37,7 +37,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
   <h1>Research notes</h1>
   <p>Results and methods from an independent project on extremal graph theory, done by an amateur working with AI models. Each note says exactly what is proved, how it was checked, and what is still open. Nothing here has been peer reviewed. Corrections are welcome.</p>
   <ul class="idx">
-    <li><a href="#strict">Sparse halves above minimum degree n/3</a><span class="mute">Result · computer-assisted</span></li>
+    <li><a href="#strict">Sparse halves above minimum degree n/3</a><span class="mute">Result · independent route (priority: Bispo–Mendonça–Mota)</span></li>
     <li><a href="#petersen">An explicit Petersen-local version</a><span class="mute">Result · local</span></li>
     <li><a href="#boundary">At exactly n/3: reductions and what is open</a><span class="mute">Status report</span></li>
     <li><a href="#engine">A research engine that steers itself</a><span class="mute">Methods</span></li>
@@ -46,8 +46,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 </div></header>
 
 <article id="strict" class="band" style="background:var(--soft)"><div class="wrap">
-  <span class="status">computer-assisted</span><span class="status">independently replayed</span><span class="status">not peer reviewed</span>
+  <span class="status">published independently by others</span><span class="status">computer-assisted</span><span class="status">not peer reviewed</span>
   <h2>Sparse halves in triangle-free graphs with minimum degree above n/3</h2>
+  <p class="box"><b>Priority.</b> This theorem was proved and posted independently by Bispo, Mendonça and Mota (arXiv 2612.17292, December 2026). They have priority. What follows is our separate, computer-assisted route to the same statement, kept here as a record of the method.</p>
   <p class="box">Every triangle-free graph on n vertices with minimum degree greater than n/3 has a set of ⌊n/2⌋ vertices spanning at most n²/50 edges.</p>
   <p>This is the case δ &gt; n/3 of Erdős's sparse-half conjecture, which asks for the same bound for every triangle-free graph. The bound is sharp here: the balanced blow-up of the five-cycle on 10 vertices has minimum degree 4 &gt; 10/3 and its best 5-set spans exactly 2 = n²/50 edges, so "at most" cannot be strengthened to "fewer than".</p>
   <h3>Proof outline</h3>
@@ -73,7 +74,15 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 <article id="boundary" class="band" style="background:var(--soft)"><div class="wrap">
   <span class="status">status report</span>
   <h2>At exactly n/3: reductions and what is open</h2>
-  <p>The case δ = n/3 is not proved. These reductions are:</p>
+  <p>The case δ = n/3 is not proved, and as far as we know it is open in the literature (the theorem above assumes δ &gt; n/3 strictly). Current status of this program, as of December 11, 2026:</p>
+  <ul>
+    <li><b>Covered by published results.</b> Graphs with independence ratio at least 2/5 (Razborov); graphs that can be tilted strictly above n/3 (reduces to the theorem above); graphs homomorphic to an Andrásfai graph (Bedenknecht, Mota, Reiher, Schacht).</li>
+    <li><b>Proved here, with independent AI audits.</b> All regular 3-colourable graphs; all 3-colourable graphs with independence ratio up to (6+√295)/60 ≈ 0.38626; graphs with a heavy or light ordered hexagon tier. These use a rank structure: in a saturated 3-colourable graph at the boundary, the edges between consecutive colour classes form threshold graphs ordered by a degree rank.</li>
+    <li><b>A sharp constant at the endpoint.</b> When the independence ratio is exactly 1/3, no bound below n²/54 is possible: a 16-vertex weighted graph (the "H2 fork" at layer masses 2:2:1:1) has best half exactly n²/54. Whether n²/54 always suffices there is open.</li>
+    <li><b>Stacks of hexagons.</b> For stacks whose consecutive layers are joined by antipodal matchings, the best half has supremum exactly (5 − √13)/72 ≈ 0.019367 of n², approached as the number of layers grows and never attained.</li>
+    <li><b>In progress.</b> The rest of the 3-colourable band reduces to finite lists, which are being certified one by one in exact arithmetic. After that, the open class is graphs that are not 3-colourable.</li>
+  </ul>
+  <p>The reductions underneath:</p>
   <ul>
     <li><b>Unique saturation.</b> At δ ≥ n/3, adding every nonedge with no common neighbour never creates a triangle, so the maximal extension is unique. If it raises the minimum degree above n/3, the strict result applies.</li>
     <li><b>Tilting.</b> A small linear program on the vertices of degree exactly n/3 decides whether the graph can be reweighted strictly above n/3, in which case the strict result plus continuity gives the bound. When it fails, its dual is exactly a sequence of 3m vertices with every vertex adjacent to exactly m of them, the failure of the Łuczak–Polcyn–Reiher condition.</li>
@@ -128,9 +137,15 @@ const M=[
 ["Gate on the true cost parameter","Estimate the quantity that controls a method's cost, not a proxy for it."],
 ["Fresh reader for the next move","Have a new context read the latest checkpoint and propose the next step."],
 ["Check the statement, not just the certificates","Keep a small example for every word that changes a claim's meaning."],
-["Stop on falling returns","Two passes of the same move with falling yield means change the representation."]];
+["Stop on falling returns","Two passes of the same move with falling yield means change the representation."],
+["Pair plans with opposite dependence","When a plan's cost depends on something unknown, find a feasible partner whose cost moves the other way, and average."],
+["Harvest before proving","Record which plan the true optimum uses on real examples; prove only the few plans that appear."],
+["Check published gates first","Before designing a local proof, check whether a known theorem already covers the case."],
+["Rank by orbit, not by row","Deduplicate hard cases up to symmetry before ranking them; a long list can be one case repeated."],
+["Measure before predicting","Exact checks overrule plausible structure; a cheap measurement beats a confident guess."]];
 document.getElementById('mt').innerHTML=M.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
 const R=[
+["Bispo, Mendonça, Mota, sparse halves for minimum degree above n/3 (arXiv 2612.17292)","https://arxiv.org/abs/2612.17292"],
 ["Łuczak, Polcyn, Reiher, Strong Brandt–Thomassé theorems, J. Graph Theory","https://doi.org/10.1002/jgt.70117"],
 ["Bedenknecht, Mota, Reiher, Schacht, On the local density problem for graphs of given odd-girth","https://arxiv.org/abs/1609.05712"],
 ["Norin, Yepremyan, Sparse halves in dense triangle-free graphs","https://arxiv.org/abs/1311.5818"],
