@@ -17,3 +17,7 @@ These findings do not settle the sharp constant or characterize equality for sat
 Download [the V254 replay ZIP](V254_Ladder_Endpoint_Switch.zip), extract it to a fresh directory, and run `bash verify.sh`. The archive includes the predecessor packets for the strict ladder bounds.
 
 SHA-256: `0df7925eca0bde56c5d2641ac8335384dff003770a4539b94546f97f7ec1d160`.
+
+## V255: strict bounds at every rank
+
+The [V255 proof and exact replay](https://github.com/alanfuller15/mathengineai/releases/tag/v255) supersede the remaining-ranks list above. Under the degree and independence hypotheses in the proof, both ladder families have a fractional half of cost at most $1997/100000=0.01997$ for every rank $k\ge2$. The proof uses the original shell capacities, with a separate ranked refill for the rank-two single-split case. The V243 theorem and release are unchanged.
