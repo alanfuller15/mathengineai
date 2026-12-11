@@ -39,7 +39,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
   <ul class="idx">
     <li><a href="#strict">Sparse halves above minimum degree n/3</a><span class="mute">Result · independent route (priority: Bispo–Mendonça–Mota)</span></li>
     <li><a href="#petersen">An explicit Petersen-local version</a><span class="mute">Result · local</span></li>
-    <li><a href="#boundary">At exactly n/3: reductions and what is open</a><span class="mute">Status report</span></li>
+    <li><a href="#boundary">Sparse halves at exactly n/3</a><span class="mute">Audited result</span></li>
     <li><a href="#engine">A research engine that steers itself</a><span class="mute">Methods</span></li>
     <li><a href="#methods">Methods worth reusing</a><span class="mute">Methods</span></li>
   </ul>
@@ -72,22 +72,13 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 </div></article>
 
 <article id="boundary" class="band" style="background:var(--soft)"><div class="wrap">
-  <span class="status">status report</span>
-  <h2>At exactly n/3: reductions and what is open</h2>
-  <p>The case δ = n/3 is not proved, and as far as we know it is open in the literature (the theorem above assumes δ &gt; n/3 strictly). Current status of this program, as of December 11, 2026:</p>
-  <ul>
-    <li><b>Covered by published results.</b> Graphs with independence ratio at least 2/5 (Razborov); graphs that can be tilted strictly above n/3 (reduces to the theorem above); graphs homomorphic to an Andrásfai graph (Bedenknecht, Mota, Reiher, Schacht).</li>
-    <li><b>Proved here, with independent AI audits.</b> All regular 3-colourable graphs; all 3-colourable graphs with independence ratio up to (6+√295)/60 ≈ 0.38626; graphs with a heavy or light ordered hexagon tier. These use a rank structure: in a saturated 3-colourable graph at the boundary, the edges between consecutive colour classes form threshold graphs ordered by a degree rank.</li>
-    <li><b>A sharp constant at the endpoint.</b> When the independence ratio is exactly 1/3, no bound below n²/54 is possible: a 16-vertex weighted graph (the "H2 fork" at layer masses 2:2:1:1) has best half exactly n²/54. Whether n²/54 always suffices there is open.</li>
-    <li><b>Stacks of hexagons.</b> For stacks whose consecutive layers are joined by antipodal matchings, the best half has supremum exactly (5 − √13)/72 ≈ 0.019367 of n², approached as the number of layers grows and never attained.</li>
-    <li><b>In progress.</b> The rest of the 3-colourable band reduces to finite lists, which are being certified one by one in exact arithmetic. After that, the open class is graphs that are not 3-colourable.</li>
-  </ul>
-  <p>The reductions underneath:</p>
-  <ul>
-    <li><b>Unique saturation.</b> At δ ≥ n/3, adding every nonedge with no common neighbour never creates a triangle, so the maximal extension is unique. If it raises the minimum degree above n/3, the strict result applies.</li>
-    <li><b>Tilting.</b> A small linear program on the vertices of degree exactly n/3 decides whether the graph can be reweighted strictly above n/3, in which case the strict result plus continuity gives the bound. When it fails, its dual is exactly a sequence of 3m vertices with every vertex adjacent to exactly m of them, the failure of the Łuczak–Polcyn–Reiher condition.</li>
-    <li><b>What remains</b> are graphs failing that condition for m = 2 or 4, organised into frame families: a hexagon frame, the H2 and H4 frames, and stacked hexagon layers. Many sub-cases are closed, including one full shape of the 16-mask H4 frame and the reduction of disconnected non-antipodal stacks to the matched case. The rest are recorded as explicit inequalities.</li>
-  </ul>
+  <span class="status">exact replay</span><span class="status">independent AI audits</span><span class="status">not peer reviewed</span>
+  <h2>Sparse halves at minimum degree exactly n/3</h2>
+  <p class="box">Every triangle-free graph on n vertices with minimum degree exactly n/3 has a set of ⌊n/2⌋ vertices spanning at most n²/50 edges.</p>
+  <p>This is the equality case, distinct from the strict result credited above. The proof treats weighted saturated graphs after merging twin classes. It uses the strict theorem for tiltable hosts and Razborov’s result at independence ratio at least 2/5.</p>
+  <p>A short-lock classification treats the remaining non-3-colourable hosts. In the 3-colourable case, the last step compares two legal orders of the same weighted graph. Their refill cutoffs shift in opposite directions, and their averaged cost stays within budget at every order.</p>
+  <p><b>Sharpness.</b> On n = 30k vertices, delete 2k edges at one vertex of a balanced pentagon blow-up. The exact normalized half cost is 1/50 − 1/(15n). Thus 1/50 is asymptotically sharp for general graphs at exact minimum degree n/3. These examples are not saturated and have independence ratio 2/5.</p>
+  <p>Separate proof and scope audits and exact certificate replays checked the result. These are within-project checks, not peer review. The unrestricted sparse-half conjecture is not claimed. See the <a href="sparse-half-replay.html">proof and replay materials</a>.</p>
 </div></article>
 
 <article id="engine" class="band"><div class="wrap">
