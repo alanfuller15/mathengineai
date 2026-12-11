@@ -23,3 +23,5 @@ The site posts results and methods from an independent, AI-assisted project on E
 
 - The strict case δ > n/3 was published first by Bispo, Mendonça and Mota (arXiv 2612.17292); the site credits them.
 - The [V243 public proof and replay release](https://github.com/alanfuller15/mathengineai/releases/tag/v243) includes the full replay ZIP and exact-degree sharpness addendum. See [the boundary theorem](SPARSE_HALF_BOUNDARY.md) and [the final two-tier argument](FINAL_TWO_TIER_PROOF.md). The proofs were independently checked within the project; they are not peer reviewed.
+
+- [Strict ladder follow-up through V254](BOUNDARY_STATE.md), with an exact replay. The V243 boundary theorem is unchanged.
