@@ -9,7 +9,7 @@ The site posts results and methods from an independent, AI-assisted project on E
 | File | Purpose |
 |---|---|
 | `index.html` | The whole site: one self-contained page, no build step |
-| `CNAME` | Custom domain for GitHub Pages |
+| (no CNAME yet) | Add a `CNAME` file containing `mathengineai.com` once the domain is bought and DNS points to GitHub |
 | `.nojekyll` | Serve files as-is |
 
 ## Publishing
