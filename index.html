@@ -79,12 +79,17 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
   <p>A short-lock classification treats the remaining non-3-colourable hosts. In the 3-colourable case, the last step compares two legal orders of the same weighted graph. Their refill cutoffs shift in opposite directions, and their averaged cost stays within budget at every order.</p>
   <p><b>Sharpness.</b> On n = 30k vertices, delete 2k edges at one vertex of a balanced pentagon blow-up. The exact normalized half cost is 1/50 − 1/(15n). Thus 1/50 is asymptotically sharp for general graphs at exact minimum degree n/3. These examples are not saturated and have independence ratio 2/5.</p>
   <p>Separate proof and scope audits and exact certificate replays checked the result. These are within-project checks, not peer review. The unrestricted sparse-half conjecture is not claimed. See the <a href="sparse-half-replay.html">proof and replay materials</a>.</p>
+  <p>The <a href="https://github.com/alanfuller15/mathengineai/blob/main/BOUNDARY_STATE.md">strict ladder follow-up</a> improves the bound on part of the ladder family. The boundary theorem still gives at most 1/50 at every rank.</p>
 </div></article>
 
 <article id="engine" class="band"><div class="wrap">
   <span class="status">methods</span><span class="status">small samples</span>
   <h2>A research engine that steers itself</h2>
   <p>Most of the progress above came from changes of approach suggested by someone reading a checkpoint from outside the working session. We tried to automate that.</p>
+  <h3>Measured improvements</h3>
+  <p><b>Reflection reuse.</b> In a matched-budget pilot on three 29-vertex scopes, reflecting exact certificates raised verified closures per CPU-hour from 5.96 to 14.80 (about 2.5×). The gain came from reflection reuse; the tighter slot bound did not change the shared proofs in this pilot.</p>
+  <p><b>Cheaper test first.</b> On 28 previously untouched order-24 profiles, running the cheaper test before the full check used about one-sixth as much CPU time (a 6.4× speedup), with the full check retained as a fallback. Reversing the test order and independently checking the results helped isolate the effect.</p>
+  <p><b>From census to classification.</b> Use finite counts to find candidate families and exceptions. Switch to marked-frame proofs when the same frame keeps appearing; then look for a rank description that covers every order. In the boundary work, the order-20 double-split graph refuted the original single-ladder prediction. The eventual classification rests on the frame and rank arguments, not extrapolation from the counts.</p>
   <h3>Blind replay</h3>
   <p>From 123 checkpoints we extracted 191 proposed moves with their outcomes, then held out the last 41. A proposer that saw only a checkpoint, with all forward-looking text removed, was scored blind against the move that actually worked.</p>
   <div class="scroll"><table>
@@ -133,6 +138,7 @@ const M=[
 ["Harvest before proving","Record which plan the true optimum uses on real examples; prove only the few plans that appear."],
 ["Check published gates first","Before designing a local proof, check whether a known theorem already covers the case."],
 ["Rank by orbit, not by row","Deduplicate hard cases up to symmetry before ranking them; a long list can be one case repeated."],
+["Census, marked-frame proof, analytic classification","When consecutive orders repeat a frame, preserve the exceptions, bind the census to that frame, then replace the order cutoff with a rank argument."],
 ["Measure before predicting","Exact checks overrule plausible structure; a cheap measurement beats a confident guess."]];
 document.getElementById('mt').innerHTML=M.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
 const R=[
