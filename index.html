@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research notes</title>
+<title>Sparse halves in triangle-free graphs</title>
 <meta name="claude:search" content="A simple research notes site that posts results and methods from an independent, AI-assisted mathematics project on Erdős's sparse-half conjecture, plus notes on a self-steering research engine. Plain text posts with a list of entries and a reading view.">
 <style>
 /* VOICE: plain research notebook. IDEA: a list of dated notes, each with a status line.
@@ -34,59 +34,69 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 @media(max-width:560px){.idx li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band"><div class="wrap">
-  <h1>Research notes</h1>
-  <p>Results and methods from an independent project on extremal graph theory, done by an amateur working with AI models. Each note says exactly what is proved, how it was checked, and what is still open. Nothing here has been peer reviewed. Corrections are welcome.</p>
+  <h1>Sparse halves in triangle-free graphs</h1>
+  <p>Erdős conjectured that every triangle-free graph on n vertices has a set of ⌊n/2⌋ vertices spanning at most n²/50 edges. This site records an independent, AI-assisted project on that conjecture: what was proved, how it was checked, and what is still open. It is the work of an amateur, and nothing here has been peer reviewed. Corrections are welcome.</p>
+  <h3>Results at a glance</h3>
   <ul class="idx">
-    <li><a href="#strict">Sparse halves above minimum degree n/3</a><span class="mute">Result · independent route (priority: Bispo–Mendonça–Mota)</span></li>
-    <li><a href="#petersen">An explicit Petersen-local version</a><span class="mute">Result · local</span></li>
-    <li><a href="#boundary">Sparse halves at exactly n/3</a><span class="mute">Audited result</span></li>
-    <li><a href="#engine">A research engine that steers itself</a><span class="mute">Methods</span></li>
-    <li><a href="#methods">Methods worth reusing</a><span class="mute">Methods</span></li>
+    <li><a href="#boundary">The conjecture holds when the minimum degree is at least n/3</a><span class="mute">Main result · computer-assisted</span></li>
+    <li><a href="#gap">A strictly better bound unless the independence number reaches 2n/5</a><span class="mute">Main result · computer-assisted</span></li>
+    <li><a href="#below">Below n/3: partial results at minimum degree 3n/10</a><span class="mute">Open</span></li>
+    <li><a href="#strict">An independent route to the case above n/3</a><span class="mute">Priority: Bispo–Mendonça–Mota</span></li>
+    <li><a href="#engine">How the work was done</a><span class="mute">Methods</span></li>
   </ul>
+  <p class="mute">Last updated 11 December 2026.</p>
 </div></header>
 
-<article id="strict" class="band" style="background:var(--soft)"><div class="wrap">
-  <span class="status">published independently by others</span><span class="status">computer-assisted</span><span class="status">not peer reviewed</span>
-  <h2>Sparse halves in triangle-free graphs with minimum degree above n/3</h2>
-  <p class="box"><b>Priority.</b> This theorem was proved and posted independently by Bispo, Mendonça and Mota (arXiv 2612.17292, December 2026). They have priority. What follows is our separate, computer-assisted route to the same statement, kept here as a record of the method.</p>
-  <p class="box">Every triangle-free graph on n vertices with minimum degree greater than n/3 has a set of ⌊n/2⌋ vertices spanning at most n²/50 edges.</p>
-  <p>This is the case δ &gt; n/3 of Erdős's sparse-half conjecture, which asks for the same bound for every triangle-free graph. The bound is sharp here: the balanced blow-up of the five-cycle on 10 vertices has minimum degree 4 &gt; 10/3 and its best 5-set spans exactly 2 = n²/50 edges, so "at most" cannot be strengthened to "fewer than".</p>
-  <h3>Proof outline</h3>
-  <ol>
-    <li>Adding edges only raises the cost of every half, so it suffices to treat maximal triangle-free graphs.</li>
-    <li>If δ &gt; n/3, then any sequence of 3m vertices has degree sum above mn, so some vertex is adjacent to at least m+1 of its entries. This is the hypothesis of the strong Brandt–Thomassé theorem of Łuczak, Polcyn and Reiher, so the graph is a blow-up of an Andrásfai graph or a Vega graph.</li>
-    <li>The Andrásfai case is the theorem of Bedenknecht, Mota, Reiher and Schacht.</li>
-    <li>The Vega case reduces to a weighted problem on four template variants, closed with exact rational certificates: 6,311 direct certificates, 55 scopes by reflection, 107 regions excluded exactly, no region open. The worst certified bound is about 0.0199999880, below 1/50.</li>
-    <li>A weighted half is spread uniformly over each class and rounded to exactly ⌊n/2⌋ vertices without increasing the cost, since moving mass between two classes changes the cost concavely.</li>
-  </ol>
-  <h3>How it was checked</h3>
-  <p>Every certificate was replayed by a second checker written independently from the specification. A separate statement audit compared each checked statement with the intended theorem and kept a distinguishing example for each sensitive word. Not yet done: review by mathematicians in the area, and a formal proof in a proof assistant. Earlier published minimum-degree thresholds include 2n/5 (Krivelevich), 5n/14 (Norin and Yepremyan) and 10n/29 via the Andrásfai case.</p>
-</div></article>
-
-<article id="petersen" class="band"><div class="wrap">
-  <span class="status">exact replay</span><span class="status">local result</span>
-  <h2>An explicit Petersen-local version</h2>
-  <p>The blow-up of the Petersen graph is the other known graph that attains 1/50, and its minimum degree is 3n/10, below n/3. Near it:</p>
-  <p class="box">If a triangle-free graph has minimum degree at least 0.29n, its ten marked class sizes are within 0.0001n of balance, and it differs from a Petersen blow-up by at most 0.0001n² edge edits, then some ⌊n/2⌋-set spans at most n²/50 edges. Equality holds only for the balanced complete Petersen blow-up.</p>
-  <p>Norin and Yepremyan (Theorem 6.3) already prove qualitative local existence near the Petersen blow-up without a degree floor, and their proof implies rigidity of the equality case at a smaller radius. What this adds is an explicit radius of 10⁻⁴ and uniqueness of equality throughout that box, under the extra 0.29n degree assumption. The key step charged the edit budget only to vertices that actually changed type.</p>
-</div></article>
-
 <article id="boundary" class="band" style="background:var(--soft)"><div class="wrap">
-  <span class="status">exact replay</span><span class="status">independent AI audits</span><span class="status">not peer reviewed</span>
-  <h2>Sparse halves at minimum degree exactly n/3</h2>
-  <p class="box">Every triangle-free graph on n vertices with minimum degree exactly n/3 has a set of ⌊n/2⌋ vertices spanning at most n²/50 edges.</p>
-  <p>This is the equality case, distinct from the strict result credited above. The proof treats weighted saturated graphs after merging twin classes. It uses the strict theorem for tiltable hosts and Razborov’s result at independence ratio at least 2/5.</p>
-  <p>A short-lock classification treats the remaining non-3-colourable hosts. In the 3-colourable case, the last step compares two legal orders of the same weighted graph. Their refill cutoffs shift in opposite directions, and their averaged cost stays within budget at every order.</p>
-  <p><b>Sharpness.</b> On n = 30k vertices, delete 2k edges at one vertex of a balanced pentagon blow-up. The exact normalized half cost is 1/50 − 1/(15n). Thus 1/50 is asymptotically sharp for general graphs at exact minimum degree n/3. These examples are not saturated and have independence ratio 2/5.</p>
-  <p>Separate proof and scope audits and exact certificate replays checked the result. These are within-project checks, not peer review. The unrestricted sparse-half conjecture is not claimed. See the <a href="sparse-half-replay.html">proof and replay materials</a>.</p>
-  <p><b>Uniform gap.</b> If in addition the independence number is below 2n/5, some ⌊n/2⌋-set spans at most (1/50 − γ)n² edges, with γ = 7/40,000,000,000, and no saturation hypothesis is needed. So under an independence cap the best possible bound jumps at 2n/5. At independence exactly n/3 the sharp coefficient is 1/54.</p>
-  <p>Below n/3 the picture changes: at minimum degree 3n/10, graphs near both the pentagon and the Petersen blow-ups approach 1/50. Several templates are closed there, and a saturated host at that degree that contains the Petersen graph but not its one-edge contraction must be the balanced Petersen blow-up. There is no general result; one proof route (four-root flag selectors) was tested and ruled out, and a frame-reduction search was stopped at a frozen budget. Details and status are in the <a href="https://github.com/alanfuller15/mathengineai/blob/main/BOUNDARY_STATE.md">boundary state notes</a>.</p>
+  <span class="status">computer-assisted</span><span class="status">exact replays</span><span class="status">not peer reviewed</span>
+  <h2>Minimum degree at least n/3</h2>
+  <p class="box">Every triangle-free graph on n vertices with minimum degree at least n/3 has a set of ⌊n/2⌋ vertices spanning at most n²/50 edges.</p>
+  <p>Bispo, Mendonça and Mota proved this when the minimum degree is strictly greater than n/3 (arXiv 2612.17292). This project proves the remaining case, minimum degree exactly n/3, so together the two results cover everything at n/3 and above.</p>
+  <h3>Why exactly n/3 is harder</h3>
+  <p>Above n/3, a structure theorem says every such graph is built from one of two known families of small graphs, and each family can be checked. At exactly n/3 that structure can fail. The proof sorts the graphs that resist it into a few shapes: those that are not 3-colourable turn out to come from two explicit infinite families or from the Chvátal graph, and the 3-colourable ones have an ordered layered structure. Each shape is then bounded, partly by hand and partly by exact computer certificates.</p>
+  <h3>The bound is sharp</h3>
+  <p>Take the balanced blow-up of the five-cycle on n = 30k vertices and delete 2k edges at one vertex. The minimum degree becomes exactly n/3, and the best half spans n²/50 − n/15 edges. So n²/50 cannot be lowered for this class.</p>
+  <p>See the <a href="sparse-half-replay.html">proof and replay materials</a>.</p>
 </div></article>
 
-<article id="engine" class="band"><div class="wrap">
+<article id="gap" class="band"><div class="wrap">
+  <span class="status">computer-assisted</span><span class="status">exact replays</span><span class="status">not peer reviewed</span>
+  <h2>A strict improvement below independence 2n/5</h2>
+  <p class="box">If, in addition, the largest independent set has fewer than 2n/5 vertices, there is a set of ⌊n/2⌋ vertices spanning at most (1/50 − γ)n² edges, with γ = 7/40,000,000,000.</p>
+  <p>The constant γ is tiny, but the point is that it is uniform: the near-extremal graphs at minimum degree n/3 all have an independent set of 2n/5 vertices. So if you cap the independence number, the best possible bound jumps down at exactly 2n/5.</p>
+  <p>At the other end, when the independence number is exactly n/3, the sharp coefficient is 1/54 rather than 1/50, attained by a weighted 16-vertex example.</p>
+  <p>Details: <a href="https://github.com/alanfuller15/mathengineai/blob/main/BOUNDARY_STATE.md">boundary state notes</a>.</p>
+</div></article>
+
+<article id="below" class="band" style="background:var(--soft)"><div class="wrap">
+  <span class="status">open problem</span><span class="status">partial results</span>
+  <h2>Below n/3</h2>
+  <p>Just below n/3 the structure theory breaks down: Hajnal's construction gives triangle-free graphs with minimum degree close to n/3 and arbitrarily large chromatic number. The next natural milestone is minimum degree 3n/10, where the blow-up of the Petersen graph also attains n²/50. There is no general result there. What is proved:</p>
+  <ul>
+    <li><b>Near the Petersen graph.</b> If the minimum degree is at least 0.29n, the ten classes are within 0.0001n of balance and the graph is within 0.0001n² edge edits of a Petersen blow-up, then some ⌊n/2⌋-set spans at most n²/50 edges, with equality only for the balanced blow-up. Norin and Yepremyan proved a qualitative version; this gives an explicit radius.</li>
+    <li><b>Graphs containing the Petersen graph.</b> At minimum degree 3n/10, a maximal triangle-free graph that contains the Petersen graph but not the Petersen graph with one edge contracted must be a balanced Petersen blow-up, so a theorem of Razborov already covers it.</li>
+    <li><b>Specific templates.</b> Blow-ups of the Clebsch graph, and 144 of 151 vertex-transitive templates up to 24 vertices, are closed at 3n/10. Hajnal's graphs are not hard cases there: they always contain an independent half.</li>
+  </ul>
+  <p>Two approaches were tested and stopped at a fixed budget: flag-algebra selectors based on four root vertices, and a search reducing everything to the contracted Petersen graph. The <a href="https://github.com/alanfuller15/mathengineai/blob/main/BOUNDARY_STATE.md">boundary state notes</a> record what each one ruled out.</p>
+</div></article>
+
+<article id="strict" class="band"><div class="wrap">
+  <span class="status">priority: Bispo–Mendonça–Mota</span><span class="status">computer-assisted</span>
+  <h2>An independent route to the case above n/3</h2>
+  <p>The case of minimum degree strictly above n/3 was proved and posted first by Bispo, Mendonça and Mota (arXiv 2612.17292, December 2026). This project reached the same statement separately; the route is kept here as a record of the method.</p>
+  <ol>
+    <li>Adding edges only makes halves more expensive, so it is enough to treat maximal triangle-free graphs.</li>
+    <li>Above n/3, the strong Brandt–Thomassé theorem of Łuczak, Polcyn and Reiher makes the graph a blow-up of an Andrásfai graph or a Vega graph.</li>
+    <li>The Andrásfai case is a theorem of Bedenknecht, Mota, Reiher and Schacht.</li>
+    <li>The Vega case is closed with exact rational certificates: 6,311 direct certificates, 55 by symmetry, and 107 regions excluded, with worst bound about 0.0199999880.</li>
+  </ol>
+  <p>Every certificate was replayed by an independently written checker.</p>
+</div></article>
+
+<article id="engine" class="band" style="background:var(--soft)"><div class="wrap">
   <span class="status">methods</span><span class="status">small samples</span>
-  <h2>A research engine that steers itself</h2>
-  <p>Most of the progress above came from changes of approach suggested by someone reading a checkpoint from outside the working session. We tried to automate that.</p>
+  <h2>How the work was done</h2>
+  <p>The computation and most of the proof search were done with AI models, with every computer-checked step replayed exactly. Most of the progress came from changes of approach suggested by someone reading a checkpoint from outside the working session, so we tried to automate that.</p>
   <h3>Measured improvements</h3>
   <p><b>Reflection reuse.</b> In a matched-budget pilot on three 29-vertex scopes, reflecting exact certificates raised verified closures per CPU-hour from 5.96 to 14.80 (about 2.5×). The gain came from reflection reuse; the tighter slot bound did not change the shared proofs in this pilot.</p>
   <p><b>Cheaper test first.</b> On 28 previously untouched order-24 profiles, running the cheaper test before the full check used about one-sixth as much CPU time (a 6.4× speedup), with the full check retained as a fallback. Reversing the test order and independently checking the results helped isolate the effect.</p>
@@ -102,10 +112,10 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
     </tbody></table></div>
   <p>Case by case, the fresh reader beat the checkpoint's own suggestion 17 times and lost 2 times (two-sided sign test p ≈ 0.0007). Retrieval did not help, even on moves borrowed from other problems. In a later small comparison, the working session reconsidering its own next move won 6–3 against a fresh reader, so the current loop uses one worker proposal plus one fresh challenger, adding readers when they disagree or progress stalls.</p>
   <h3>Live runs</h3>
-  <p>Over more than twenty live passes on the Petersen frontier and on cold test problems, the engine needed no outside interventions and produced the Petersen-local result above. On a hard planted problem it failed within its three-pass limit after rejecting five routes, then found the right representation on a fourth pass. The lesson it learned: gate a method on the quantity that actually controls its cost (here the live set of a sweep, 2 vertices) rather than a proxy (the component size, 92 to 108 vertices).</p>
+  <p>Over more than twenty live passes on the Petersen frontier and on cold test problems, the engine needed no outside interventions and produced the Petersen-local result described above. On a hard planted problem it failed within its three-pass limit after rejecting five routes, then found the right representation on a fourth pass. The lesson it learned: gate a method on the quantity that actually controls its cost (here the live set of a sweep, 2 vertices) rather than a proxy (the component size, 92 to 108 vertices).</p>
 </div></article>
 
-<article id="methods" class="band" style="background:var(--soft)"><div class="wrap">
+<article id="methods" class="band"><div class="wrap">
   <span class="status">methods</span>
   <h2>Methods worth reusing</h2>
   <div class="scroll"><table>
@@ -147,7 +157,9 @@ const R=[
 ["Łuczak, Polcyn, Reiher, Strong Brandt–Thomassé theorems, J. Graph Theory","https://doi.org/10.1002/jgt.70117"],
 ["Bedenknecht, Mota, Reiher, Schacht, On the local density problem for graphs of given odd-girth","https://arxiv.org/abs/1609.05712"],
 ["Norin, Yepremyan, Sparse halves in dense triangle-free graphs","https://arxiv.org/abs/1311.5818"],
-["Razborov, More about sparse halves in triangle-free graphs","https://arxiv.org/abs/2104.09406"]];
+["Razborov, More about sparse halves in triangle-free graphs","https://arxiv.org/abs/2104.09406"],
+["Brandt, On the structure of dense triangle-free graphs, Combin. Probab. Comput. 8 (1999)","https://doi.org/10.1017/S0963548399003831"],
+["Erdős, Simonovits, On a valence problem in extremal graph theory (contains Hajnal's construction)","https://doi.org/10.1016/0012-365X(73)90126-X"]];
 document.getElementById('refs').innerHTML=R.map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('');
 }
 </script>
