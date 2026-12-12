@@ -1,4 +1,4 @@
-# Sparse-half boundary: state after V270
+# Sparse-half boundary: state after V286
 
 The [V243 boundary theorem](SPARSE_HALF_BOUNDARY.md) gives a fractional half of edge cost at most $1/50$ at minimum weighted degree $1/3$. It covers both ladder families at every rank. The results below improve the bound on parts of that domain. The theorem and its [V243 replay release](https://github.com/alanfuller15/mathengineai/releases/tag/v243) are unchanged.
 
@@ -37,4 +37,11 @@ The [V255 proof and exact replay](https://github.com/alanfuller15/mathengineai/r
 - **Two near-equality neighborhoods (V259, V261).** Near the balanced pentagon and near balanced Petersen, saturated hosts at exact degree $3/10$ with independence below $2/5$ approach $1/50$. On the local Petersen–star template the slope in the independence deficit is exactly $-1/30$.
 - **Flag-selector route (V262, V269–V270): closed.** The two-neighborhood proxy is sharp at Clebsch ($27/1024$); unconditioned roots fail through twin collisions in blow-ups; fixed four-root plans on induced-matching or path roots fail on the controls; two-comparison decision lists fail a frozen holdout. These are obstructions to specific selector objectives, not counterexamples.
 
-Replay ZIPs for V257–V270 are held privately pending a release.
+## Frame reduction at minimum degree 3/10 (V271–V286)
+
+- **Routing.** For saturated hosts, failing the Andrásfai (BMRS) gate is equivalent to containing an induced hexagon (Brandt; Bodirsky–Guzmán-Pro), and in a saturated host an induced hexagon yields an induced $K_1+2K_2$. The census of 357 saturated records agrees. Each induced hexagon has a common neighbor for each opposite pair; these three witnesses span zero, one or two edges. Two edges give $S_9$, the Petersen graph with one edge contracted, which is the obstruction in Brandt's theorem at minimum degree $n/3$.
+- **Petersen branch, proved (V278).** A saturated weighted triangle-free host with minimum degree at least $3/10$ that contains an induced Petersen graph but no induced $S_9$ is a balanced Petersen blow-up, so its independence mass is $2/5$ and Razborov's theorem applies.
+- **Partial results.** A Petersen-frame branch closes under trace conditions (V272); the empty- and one-edge-witness seeds are excluded on all supports in the pilot through order 19 (V279); saturation-aware branching, an exact SAT–LP solver with LRAT and Farkas certificates, and generated small-pattern degree cuts exclude many panel states over their whole weight domains (V280–V284).
+- **Stopped (V286).** A frozen two-packet budget for the full one-edge seed ended with one sampled panel state still open. The empty- and one-edge-witness seeds, and so an extension of Brandt's theorem to $3n/10$, remain open. No sparse-half theorem at $3/10$ is claimed.
+
+Replay ZIPs for V257–V286 are held privately pending a release.
